@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | BloomScape</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Wishlist Items Size Fixed */
+        .wishlist-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .wishlist-item-image {
+            flex: 0 0 150px;
+            height: 150px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .wishlist-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wishlist-item-details {
+            flex: 1;
+        }
+
+        .wishlist-item-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .wishlist-item-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff4081;
+            margin-bottom: 8px;
+        }
+
+        .wishlist-item-rating {
+            color: #ffc107;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .wishlist-item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .add-to-cart, .remove-from-wishlist {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-to-cart {
+            background: #ff4081;
+            color: white;
+        }
+
+        .add-to-cart:hover {
+            background: #e91e63;
+        }
+
+        .remove-from-wishlist {
+            background: #f8f9fa;
+            color: #666;
+            border: 1px solid #ddd;
+        }
+
+        .remove-from-wishlist:hover {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        /* Wishlist Summary */
+        .wishlist-summary {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .wishlist-summary h3 {
+            color: #ff4081;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 8px 0;
+        }
+
+        .summary-total {
+            font-weight: bold;
+            font-size: 18px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .wishlist-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .move-all-to-cart, .share-wishlist, .clear-wishlist {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .move-all-to-cart {
+            background: #ff4081;
+            color: white;
+        }
+
+        .move-all-to-cart:hover {
+            background: #e91e63;
+        }
+
+        .share-wishlist {
+            background: #2196f3;
+            color: white;
+        }
+
+        .share-wishlist:hover {
+            background: #1976d2;
+        }
+
+        .clear-wishlist {
+            background: #f8f9fa;
+            color: #666;
+            border: 1px solid #ddd;
+        }
+
+        .clear-wishlist:hover {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        /* Empty Wishlist */
+        .empty-wishlist {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-wishlist-content i {
+            font-size: 80px;
+            color: #ff4081;
+            margin-bottom: 20px;
+        }
+
+        .empty-wishlist-content h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .empty-wishlist-content p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .cta-button {
+            background: #ff4081;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #e91e63;
+            transform: translateY(-2px);
+        }
+
+        /* Layout */
+        .wishlist-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .wishlist-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .wishlist-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .wishlist-item-image {
+                flex: 0 0 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.php" class="logo">
+                <i class="fas fa-spa"></i>
+                BloomScape
+            </a>
+            <div class="search-bar">
+                <input type="text" placeholder="Discover beautiful flowers...">
+            </div>
+            <div class="header-actions">
+                <a href="login.php" class="header-action">
+                    <i class="fas fa-user"></i>
+                    <span>Account</span>
+                </a>
+                <a href="wishlist.html" class="header-action">
+                    <i class="fas fa-heart"></i>
+                    <span>Wishlist</span>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <a href="cart.php" class="header-action">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Cart</span>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.php">Home</a></li>
+                <li><a href="products.php">All Flowers</a></li>
+                <li><a href="wishlist.html" class="active">Wishlist</a></li>
+                <li><a href="signup.php">Sign Up</a></li>
+                <li><a href="login.php">Login</a></li>
+                <li><a href="cart.php">Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>My Wishlist</h1>
+            <p>Your favorite flowers, saved for later</p>
+        </div>
+    </section>
+
+    <!-- Wishlist Content -->
+    <main class="container">
+        <div class="wishlist-content">
+            <div class="wishlist-items" id="wishlistItems">
+                <!-- Wishlist items will be dynamically loaded here -->
+            </div>
+
+            <!-- Wishlist Summary -->
+            <div class="wishlist-summary">
+                <h3>Wishlist Summary</h3>
+                <div class="summary-item">
+                    <span>Items in Wishlist:</span>
+                    <span id="wishlistItemCount">0</span>
+                </div>
+                <div class="summary-item">
+                    <span>Total Value:</span>
+                    <span id="wishlistTotalValue">$0.00</span>
+                </div>
+                <div class="summary-total">
+                    <span>Average Price:</span>
+                    <span id="wishlistAveragePrice">$0.00</span>
+                </div>
+                <div class="wishlist-actions">
+                    <button class="move-all-to-cart" id="moveAllToCart">
+                        <i class="fas fa-shopping-bag"></i>
+                        Add All to Cart
+                    </button>
+                    <button class="share-wishlist" id="shareWishlist">
+                        <i class="fas fa-share-alt"></i>
+                        Share Wishlist
+                    </button>
+                    <button class="clear-wishlist" id="clearWishlist">
+                        <i class="fas fa-trash"></i>
+                        Clear Wishlist
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty Wishlist Message -->
+        <div class="empty-wishlist" id="emptyWishlist" style="display: none;">
+            <div class="empty-wishlist-content">
+                <i class="fas fa-heart"></i>
+                <h2>Your Wishlist is Empty</h2>
+                <p>Start adding your favorite flowers to your wishlist!</p>
+                <a href="index.php" class="cta-button">Browse Flowers</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BloomScape</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-heart"></i> Our Story</a></li>
+                        <li><a href="#"><i class="fas fa-award"></i> Quality Promise</a></li>
+                        <li><a href="#"><i class="fas fa-leaf"></i> Sustainability</a></li>
+                        <li><a href="#"><i class="fas fa-newspaper"></i> Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Care</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-headset"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-shipping-fast"></i> Delivery Info</a></li>
+                        <li><a href="#"><i class="fas fa-exchange-alt"></i> Returns</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-calendar-alt"></i> Subscription</a></li>
+                        <li><a href="#"><i class="fas fa-gift"></i> Corporate Gifting</a></li>
+                        <li><a href="#"><i class="fas fa-ring"></i> Wedding Services</a></li>
+                        <li><a href="#"><i class="fas fa-building"></i> Event Decor</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
+                        <li><a href="#"><i class="fab fa-tiktok"></i> TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 BloomScape. Crafted with <i class="fas fa-heart" style="color: #ff4081;"></i> for flower lovers worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Wishlist functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const wishlistItemsContainer = document.getElementById('wishlistItems');
+            const emptyWishlist = document.getElementById('emptyWishlist');
+            const wishlistItemCount = document.getElementById('wishlistItemCount');
+            const wishlistTotalValue = document.getElementById('wishlistTotalValue');
+            const wishlistAveragePrice = document.getElementById('wishlistAveragePrice');
+            const moveAllToCartBtn = document.getElementById('moveAllToCart');
+            const shareWishlistBtn = document.getElementById('shareWishlist');
+            const clearWishlistBtn = document.getElementById('clearWishlist');
+            const headerWishlistCount = document.querySelector('.wishlist-count');
+
+            // Load wishlist from localStorage
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            // Initial render
+            renderWishlist();
+            updateWishlistSummary();
+            updateHeaderWishlistCount();
+
+            // Render wishlist items
+            function renderWishlist() {
+                wishlistItemsContainer.innerHTML = '';
+                
+                if (wishlist.length === 0) {
+                    emptyWishlist.style.display = 'block';
+                    return;
+                }
+                
+                emptyWishlist.style.display = 'none';
+                
+                wishlist.forEach((item, index) => {
+                    const wishlistItem = document.createElement('div');
+                    wishlistItem.className = 'wishlist-item';
+                    wishlistItem.innerHTML = `
+                        <div class="wishlist-item-image">
+                            <img src="${item.image}" alt="${item.title}">
+                        </div>
+                        <div class="wishlist-item-details">
+                            <h3 class="wishlist-item-title">${item.title}</h3>
+                            <div class="wishlist-item-price">${item.price}</div>
+                            <div class="wishlist-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                (4.5)
+                            </div>
+                            <div class="wishlist-item-actions">
+                                <button class="add-to-cart" onclick="addToCart('${item.id}')">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    Add to Cart
+                                </button>
+                                <button class="remove-from-wishlist" onclick="removeFromWishlist(${index})">
+                                    <i class="fas fa-trash"></i>
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    wishlistItemsContainer.appendChild(wishlistItem);
+                });
+            }
+
+            // Update wishlist summary
+            function updateWishlistSummary() {
+                const itemCount = wishlist.length;
+                wishlistItemCount.textContent = itemCount;
+                
+                let totalValue = 0;
+                wishlist.forEach(item => {
+                    const price = parseFloat(item.price.replace('$', ''));
+                    totalValue += price;
+                });
+                
+                wishlistTotalValue.textContent = `$${totalValue.toFixed(2)}`;
+                wishlistAveragePrice.textContent = itemCount > 0 ? `$${(totalValue / itemCount).toFixed(2)}` : '$0.00';
+            }
+
+            // Update header wishlist count
+            function updateHeaderWishlistCount() {
+                headerWishlistCount.textContent = wishlist.length;
+            }
+
+            // Remove from wishlist
+            window.removeFromWishlist = function(index) {
+                wishlist.splice(index, 1);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                renderWishlist();
+                updateWishlistSummary();
+                updateHeaderWishlistCount();
+            };
+
+            // Add to cart (placeholder function)
+            window.addToCart = function(productId) {
+                alert('Product added to cart!');
+                // In real implementation, this would add to cart
+            };
+
+            // Move all to cart
+            moveAllToCartBtn.addEventListener('click', function() {
+                if (wishlist.length === 0) {
+                    alert('Your wishlist is empty!');
+                    return;
+                }
+                alert('All items have been added to your cart!');
+                // In real implementation, this would add all items to cart
+            });
+
+            // Share wishlist
+            shareWishlistBtn.addEventListener('click', function() {
+                if (wishlist.length === 0) {
+                    alert('Your wishlist is empty!');
+                    return;
+                }
+                
+                const wishlistText = wishlist.map(item => 
+                    `- ${item.title}: ${item.price}`
+                ).join('\n');
+                
+                const shareText = `Check out my flower wishlist from BloomScape:\n\n${wishlistText}`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'My BloomScape Wishlist',
+                        text: shareText,
+                        url: window.location.href
+                    });
+                } else {
+                    // Fallback for browsers that don't support Web Share API
+                    navigator.clipboard.writeText(shareText).then(() => {
+                        alert('Wishlist copied to clipboard!');
+                    });
+                }
+            });
+
+            // Clear wishlist
+            clearWishlistBtn.addEventListener('click', function() {
+                if (wishlist.length === 0) {
+                    alert('Your wishlist is already empty!');
+                    return;
+                }
+                
+                if (confirm('Are you sure you want to clear your entire wishlist?')) {
+                    wishlist = [];
+                    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                    renderWishlist();
+                    updateWishlistSummary();
+                    updateHeaderWishlistCount();
+                    alert('Wishlist cleared!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
